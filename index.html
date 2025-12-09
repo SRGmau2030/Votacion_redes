@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Votación de Redes Sociales</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* Custom font for a more playful feel */
+      @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+      body {
+        font-family: 'Poppins', sans-serif;
+      }
+      @keyframes winner-glow {
+        0%, 100% {
+          box-shadow: 0 0 8px -1px var(--glow-color);
+        }
+        50% {
+          box-shadow: 0 0 14px 1px var(--glow-color);
+        }
+      }
+      .animate-winner-glow {
+        animation: winner-glow 2.5s infinite ease-in-out;
+      }
+
+      /* New animation for ties in results chart */
+      @keyframes tie-glow {
+        0%, 100% {
+          box-shadow: 0 0 10px 0px #facc1588; /* Gold-like glow, reduced opacity and spread */
+        }
+        50% {
+          box-shadow: 0 0 16px 2px #facc1588; /* Reduced spread and opacity */
+        }
+      }
+      .animate-tie-glow {
+        animation: tie-glow 2.5s infinite ease-in-out;
+      }
+
+      /* New animation for the final winner celebration */
+      @keyframes winner-celebration {
+        0%, 100% {
+          transform: scale(1) rotate(0deg);
+          box-shadow: 0 0 15px 3px var(--brand-color);
+        }
+        25% {
+          transform: scale(1.1) rotate(-3deg);
+          box-shadow: 0 0 25px 8px var(--brand-color);
+        }
+        50% {
+          transform: scale(1.05) rotate(0deg);
+          box-shadow: 0 0 20px 5px var(--brand-color);
+        }
+        75% {
+          transform: scale(1.1) rotate(3deg);
+          box-shadow: 0 0 25px 8px var(--brand-color);
+        }
+      }
+      .animate-winner-celebration {
+        animation: winner-celebration 2s ease-in-out infinite;
+        z-index: 10; /* Ensure it's on top of other elements */
+      }
+      
+      /* New animation for tie celebration */
+      @keyframes tie-celebration {
+        0%, 100% {
+          transform: scale(1.05) rotate(0);
+        }
+        25% {
+          transform: scale(1.08) rotate(-2deg);
+        }
+        75% {
+          transform: scale(1.08) rotate(2deg);
+        }
+      }
+      .animate-tie-celebration {
+        animation: tie-celebration 2.5s ease-in-out infinite;
+        z-index: 10;
+      }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.25.0",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
+  }
+}
+</script>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 transition-colors duration-500">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+</body>
+</html>

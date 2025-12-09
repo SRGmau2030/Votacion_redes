@@ -1,0 +1,5 @@
+{
+  "name": "Votación de Redes Sociales",
+  "description": "Una divertida aplicación de encuestas para que los estudiantes voten por su red social favorita y vean los resultados en un ranking en tiempo real, con un comentario ingenioso generado por IA para el ganador.",
+  "requestFramePermissions": []
+}
